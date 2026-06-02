@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.10)
+project(RetroSnake)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Point directly to where your Raylib headers and libraries are
+include_directories(C:/raylib/raylib/src)
+link_directories(C:/raylib/raylib/src)
+
+add_executable(RetroSnake main.cpp)
+
+# Link the actual library file and Windows system requirements
+target_link_libraries(RetroSnake raylib opengl32 gdi32 winmm)
+
+# Copy your assets as planned
+add_custom_command(TARGET RetroSnake POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    "${CMAKE_SOURCE_DIR}/graphic"
+    "$<TARGET_FILE_DIR:RetroSnake>/graphic")
